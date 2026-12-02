@@ -176,27 +176,27 @@ under the License.
           </images>
         </configuration>
         <executions>
-          <execution>
-            <id>start-docker-images</id>
-            <phase>pre-integration-test</phase>
-            <goals>
-              <goal>start</goal>
-            </goals>
-            <configuration>
-              <skip>${skipTests}</skip>              
-            </configuration>
-          </execution>
-          <execution>
-            <id>stop-docker-images</id>
-            <phase>post-integration-test</phase>
-            <goals>
-              <goal>stop</goal>
-              <goal>remove</goal>
-            </goals>
-            <configuration>
-              <skip>${skipTests}</skip>              
-            </configuration>
-          </execution>
+<!--          <execution>-->
+<!--            <id>start-docker-images</id>-->
+<!--            <phase>pre-integration-test</phase>-->
+<!--            <goals>-->
+<!--              <goal>start</goal>-->
+<!--            </goals>-->
+<!--            <configuration>-->
+<!--              <skip>${skipTests}</skip>              -->
+<!--            </configuration>-->
+<!--          </execution>-->
+<!--          <execution>-->
+<!--            <id>stop-docker-images</id>-->
+<!--            <phase>post-integration-test</phase>-->
+<!--            <goals>-->
+<!--              <goal>stop</goal>-->
+<!--              <goal>remove</goal>-->
+<!--            </goals>-->
+<!--            <configuration>-->
+<!--              <skip>${skipTests}</skip>              -->
+<!--            </configuration>-->
+<!--          </execution>-->
         </executions>
       </plugin>
 
@@ -291,26 +291,26 @@ under the License.
           </deployables>
         </configuration>
         <executions>
-          <execution>
-            <id>start-container</id>
-            <phase>pre-integration-test</phase>
-            <goals>
-              <goal>start</goal>
-            </goals>
-            <configuration>
-              <skip>${skipTests}</skip>
-            </configuration>
-          </execution>
-          <execution>
-            <id>stop-container</id>
-            <phase>post-integration-test</phase>
-            <goals>
-              <goal>stop</goal>
-            </goals>
-            <configuration>
-              <skip>${skipTests}</skip>
-            </configuration>
-          </execution>
+<!--          <execution>-->
+<!--            <id>start-container</id>-->
+<!--            <phase>pre-integration-test</phase>-->
+<!--            <goals>-->
+<!--              <goal>start</goal>-->
+<!--            </goals>-->
+<!--            <configuration>-->
+<!--              <skip>${skipTests}</skip>-->
+<!--            </configuration>-->
+<!--          </execution>-->
+<!--          <execution>-->
+<!--            <id>stop-container</id>-->
+<!--            <phase>post-integration-test</phase>-->
+<!--            <goals>-->
+<!--              <goal>stop</goal>-->
+<!--            </goals>-->
+<!--            <configuration>-->
+<!--              <skip>${skipTests}</skip>-->
+<!--            </configuration>-->
+<!--          </execution>-->
         </executions>
       </plugin>
       

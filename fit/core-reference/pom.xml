@@ -275,18 +275,18 @@ under the License.
         <artifactId>maven-antrun-plugin</artifactId>
         <inherited>true</inherited>
         <executions>
-          <execution>
-            <id>setupCSV</id>
-            <phase>pre-integration-test</phase>
-            <configuration>
-              <target>
-                <copy file="${project.build.directory}/test-classes/test.csv" todir="${test.csvdir.path}" overwrite="true" />
-              </target>
-            </configuration>
-            <goals>
-              <goal>run</goal>
-            </goals>
-          </execution>
+<!--          <execution>-->
+<!--            <id>setupCSV</id>-->
+<!--            <phase>pre-integration-test</phase>-->
+<!--            <configuration>-->
+<!--              <target>-->
+<!--                <copy file="${project.build.directory}/test-classes/test.csv" todir="${test.csvdir.path}" overwrite="true" />-->
+<!--              </target>-->
+<!--            </configuration>-->
+<!--            <goals>-->
+<!--              <goal>run</goal>-->
+<!--            </goals>-->
+<!--          </execution>-->
         </executions>
       </plugin>
 

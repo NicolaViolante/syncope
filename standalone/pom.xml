@@ -117,95 +117,95 @@ under the License.
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-antrun-plugin</artifactId>
         <executions>
-          <execution>
-            <id>prepare-standalone</id>
-            <goals>
-              <goal>run</goal>
-            </goals>
-            <phase>verify</phase>
-            <configuration>
-              <target>
-                <mkdir dir="${work.dir}"/>
+<!--          <execution>-->
+<!--            <id>prepare-standalone</id>-->
+<!--            <goals>-->
+<!--              <goal>run</goal>-->
+<!--            </goals>-->
+<!--            <phase>verify</phase>-->
+<!--            <configuration>-->
+<!--              <target>-->
+<!--                <mkdir dir="${work.dir}"/>-->
 
-                <!-- legal stuff -->
-                <copy file="${project.build.outputDirectory}/README" todir="${work.dir}"/>
-                <copy file="LICENSE" todir="${work.dir}"/>
-                <copy file="NOTICE" todir="${work.dir}"/>
+<!--                &lt;!&ndash; legal stuff &ndash;&gt;-->
+<!--                <copy file="${project.build.outputDirectory}/README" todir="${work.dir}"/>-->
+<!--                <copy file="LICENSE" todir="${work.dir}"/>-->
+<!--                <copy file="NOTICE" todir="${work.dir}"/>-->
 
-                <!-- Unzip Tomcat and remove docs and examples from webapps (space saving) -->
-                <unzip src="${settings.localRepository}/org/codehaus/cargo/cargo-container-archives/tomcat-${tomcat.version}.zip" dest="${work.dir}"/>
-                <delete dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/docs"/>
-                <delete dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/examples"/>
+<!--                &lt;!&ndash; Unzip Tomcat and remove docs and examples from webapps (space saving) &ndash;&gt;-->
+<!--                <unzip src="${settings.localRepository}/org/codehaus/cargo/cargo-container-archives/tomcat-${tomcat.version}.zip" dest="${work.dir}"/>-->
+<!--                <delete dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/docs"/>-->
+<!--                <delete dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/examples"/>-->
 
-                <!-- Syncope core -->
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope">
-                  <fileset dir="../fit/core-reference/target/syncope-fit-core-reference-${project.version}" includes="**/*"/>
-                </copy>
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/classes" overwrite="true">
-                  <fileset dir="${project.build.outputDirectory}/core"/>
-                </copy>
-                <copy file="${settings.localRepository}/org/postgresql/postgresql/${jdbc.postgresql.version}/postgresql-${jdbc.postgresql.version}.jar" todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/lib" overwrite="true"/>
-                <copy file="../fit/core-reference/target/test-classes/saml.keystore.jks" todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/classes" overwrite="true"/>
+<!--                &lt;!&ndash; Syncope core &ndash;&gt;-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope">-->
+<!--                  <fileset dir="../fit/core-reference/target/syncope-fit-core-reference-${project.version}" includes="**/*"/>-->
+<!--                </copy>-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/classes" overwrite="true">-->
+<!--                  <fileset dir="${project.build.outputDirectory}/core"/>-->
+<!--                </copy>-->
+<!--                <copy file="${settings.localRepository}/org/postgresql/postgresql/${jdbc.postgresql.version}/postgresql-${jdbc.postgresql.version}.jar" todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/lib" overwrite="true"/>-->
+<!--                <copy file="../fit/core-reference/target/test-classes/saml.keystore.jks" todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/classes" overwrite="true"/>-->
 
-                <!-- Syncope console -->
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-console">
-                  <fileset dir="../fit/console-reference/target/syncope-fit-console-reference-${project.version}" includes="**/*"/>
-                </copy>
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-console/WEB-INF/classes" overwrite="true">
-                  <fileset dir="${project.build.outputDirectory}/console"/>
-                </copy>
+<!--                &lt;!&ndash; Syncope console &ndash;&gt;-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-console">-->
+<!--                  <fileset dir="../fit/console-reference/target/syncope-fit-console-reference-${project.version}" includes="**/*"/>-->
+<!--                </copy>-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-console/WEB-INF/classes" overwrite="true">-->
+<!--                  <fileset dir="${project.build.outputDirectory}/console"/>-->
+<!--                </copy>-->
 
-                <!-- Syncope enduser -->
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-enduser">
-                  <fileset dir="../fit/enduser-reference/target/syncope-fit-enduser-reference-${project.version}" includes="**/*"/>
-                </copy>
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-enduser/WEB-INF/classes" overwrite="true">
-                  <fileset dir="${project.build.outputDirectory}/enduser"/>
-                </copy>f
+<!--                &lt;!&ndash; Syncope enduser &ndash;&gt;-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-enduser">-->
+<!--                  <fileset dir="../fit/enduser-reference/target/syncope-fit-enduser-reference-${project.version}" includes="**/*"/>-->
+<!--                </copy>-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-enduser/WEB-INF/classes" overwrite="true">-->
+<!--                  <fileset dir="${project.build.outputDirectory}/enduser"/>-->
+<!--                </copy>f-->
 
-                <!-- Syncope wa -->
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-wa">
-                  <fileset dir="../fit/wa-reference/target/syncope-fit-wa-reference-${project.version}" includes="**/*"/>
-                </copy>
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-wa/WEB-INF/classes" overwrite="true">
-                  <fileset dir="${project.build.outputDirectory}/wa"/>
-                </copy>
-                <copy file="../fit/wa-reference/src/test/resources/keystore.jks" todir="${work.dir}/apache-tomcat-${tomcat.version}/conf" overwrite="true"/>
+<!--                &lt;!&ndash; Syncope wa &ndash;&gt;-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-wa">-->
+<!--                  <fileset dir="../fit/wa-reference/target/syncope-fit-wa-reference-${project.version}" includes="**/*"/>-->
+<!--                </copy>-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-wa/WEB-INF/classes" overwrite="true">-->
+<!--                  <fileset dir="${project.build.outputDirectory}/wa"/>-->
+<!--                </copy>-->
+<!--                <copy file="../fit/wa-reference/src/test/resources/keystore.jks" todir="${work.dir}/apache-tomcat-${tomcat.version}/conf" overwrite="true"/>-->
 
-                <mkdir dir="${work.dir}/apache-tomcat-${tomcat.version}/${test.csvdir.path}"/>
-                <copy file="../fit/core-reference/src/test/resources/test.csv" todir="${work.dir}/apache-tomcat-${tomcat.version}/${test.csvdir.path}"/>
+<!--                <mkdir dir="${work.dir}/apache-tomcat-${tomcat.version}/${test.csvdir.path}"/>-->
+<!--                <copy file="../fit/core-reference/src/test/resources/test.csv" todir="${work.dir}/apache-tomcat-${tomcat.version}/${test.csvdir.path}"/>-->
 
-                <!-- Syncope build tools (provide H2, LDAP and REST resources + ConnId connector server) -->
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-fit-build-tools">
-                  <fileset dir="../fit/build-tools/target/syncope-fit-build-tools-${project.version}" includes="**/*"/>
-                </copy>
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-fit-build-tools/WEB-INF/lib">
-                  <fileset dir="../fit/core-reference/target/bundles/" includes="**/*"/>
-                </copy>
+<!--                &lt;!&ndash; Syncope build tools (provide H2, LDAP and REST resources + ConnId connector server) &ndash;&gt;-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-fit-build-tools">-->
+<!--                  <fileset dir="../fit/build-tools/target/syncope-fit-build-tools-${project.version}" includes="**/*"/>-->
+<!--                </copy>-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope-fit-build-tools/WEB-INF/lib">-->
+<!--                  <fileset dir="../fit/core-reference/target/bundles/" includes="**/*"/>-->
+<!--                </copy>-->
 
-                <!-- Tomcat shared libraries: StAX2 API, Woodstox -->
-                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/lib">
-                  <fileset dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/lib" includes="stax2-api-*.jar"/>
-                  <fileset dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/lib" includes="woodstox-core-asl-*.jar"/>
-                </copy>
+<!--                &lt;!&ndash; Tomcat shared libraries: StAX2 API, Woodstox &ndash;&gt;-->
+<!--                <copy todir="${work.dir}/apache-tomcat-${tomcat.version}/lib">-->
+<!--                  <fileset dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/lib" includes="stax2-api-*.jar"/>-->
+<!--                  <fileset dir="${work.dir}/apache-tomcat-${tomcat.version}/webapps/syncope/WEB-INF/lib" includes="woodstox-core-asl-*.jar"/>-->
+<!--                </copy>-->
 
-                <!-- Other custom Tomcat resources -->
-                <copy file="${project.build.outputDirectory}/context.xml" todir="${work.dir}/apache-tomcat-${tomcat.version}/conf" overwrite="true"/>
-                <copy file="${project.build.outputDirectory}/setenv.sh" todir="${work.dir}/apache-tomcat-${tomcat.version}/bin"/>
-                <copy file="${project.build.outputDirectory}/setenv.bat" todir="${work.dir}/apache-tomcat-${tomcat.version}/bin"/>
-                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8080" value="${cargo.servlet.port}"/>
-                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8443" value="9443"/>
-                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml">
-                  <replacetoken><![CDATA[<Service name="Catalina">]]></replacetoken>
-                  <replacevalue><![CDATA[<Service name="Catalina">
+<!--                &lt;!&ndash; Other custom Tomcat resources &ndash;&gt;-->
+<!--                <copy file="${project.build.outputDirectory}/context.xml" todir="${work.dir}/apache-tomcat-${tomcat.version}/conf" overwrite="true"/>-->
+<!--                <copy file="${project.build.outputDirectory}/setenv.sh" todir="${work.dir}/apache-tomcat-${tomcat.version}/bin"/>-->
+<!--                <copy file="${project.build.outputDirectory}/setenv.bat" todir="${work.dir}/apache-tomcat-${tomcat.version}/bin"/>-->
+<!--                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8080" value="${cargo.servlet.port}"/>-->
+<!--                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8443" value="9443"/>-->
+<!--                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml">-->
+<!--                  <replacetoken><![CDATA[<Service name="Catalina">]]></replacetoken>-->
+<!--                  <replacevalue><![CDATA[<Service name="Catalina">-->
 
-<Connector SSLEnabled="true" URIEncoding="UTF-8" connectionTimeout="20000" emptySessionPath="cargo.tomcat.connector.emptySessionPath" maxParameterCount="1000" port="9443" protocol="HTTP/1.1"><SSLHostConfig><Certificate certificateKeystoreFile="conf/keystore.jks" certificateKeystorePassword="password" type="RSA"/></SSLHostConfig></Connector>]]></replacevalue>
-                </replace>
-                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8009" value="${cargo.tomcat.ajp.port}"/>
-                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8005" value="${cargo.rmi.port}"/>
-              </target>
-            </configuration>
-          </execution>
+<!--<Connector SSLEnabled="true" URIEncoding="UTF-8" connectionTimeout="20000" emptySessionPath="cargo.tomcat.connector.emptySessionPath" maxParameterCount="1000" port="9443" protocol="HTTP/1.1"><SSLHostConfig><Certificate certificateKeystoreFile="conf/keystore.jks" certificateKeystorePassword="password" type="RSA"/></SSLHostConfig></Connector>]]></replacevalue>-->
+<!--                </replace>-->
+<!--                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8009" value="${cargo.tomcat.ajp.port}"/>-->
+<!--                <replace file="${work.dir}/apache-tomcat-${tomcat.version}/conf/server.xml" token="8005" value="${cargo.rmi.port}"/>-->
+<!--              </target>-->
+<!--            </configuration>-->
+<!--          </execution>-->
         </executions>
       </plugin>
 
@@ -218,13 +218,13 @@ under the License.
           </descriptors>
         </configuration>
         <executions>
-          <execution>
-            <id>make-standalone-zip</id>
-            <phase>verify</phase>
-            <goals>
-              <goal>single</goal>
-            </goals>
-          </execution>
+<!--          <execution>-->
+<!--            <id>make-standalone-zip</id>-->
+<!--            <phase>verify</phase>-->
+<!--            <goals>-->
+<!--              <goal>single</goal>-->
+<!--            </goals>-->
+<!--          </execution>-->
         </executions>
       </plugin>
       
