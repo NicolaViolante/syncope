@@ -1,0 +1,55 @@
+name: Software Testing
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: core/provisioning-java
+            test-pattern: "DefaultRealmPullResultHandler*"
+            label: DefaultRealmPullResultHandler
+          - module: core/spring
+            test-pattern: "DefaultPasswordRule*"
+            label: DefaultPasswordRule
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Versioni di Java e Maven
+        run: |
+          java -version
+          mvn -version
+
+      - name: Test ${{ matrix.label }}
+        run: >
+          mvn -B -ntp
+          -pl ${{ matrix.module }} -am
+          -Dtest=${{ matrix.test-pattern }}
+          -Dsurefire.failIfNoSpecifiedTests=false
+          -Dmaven.build.cache.enabled=false
+          test
+
+      - name: Report JaCoCo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-${{ matrix.label }}
+          path: ${{ matrix.module }}/target/site/jacoco/

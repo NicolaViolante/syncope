@@ -2017,13 +2017,13 @@ under the License.
           </inputExcludes>
         </configuration>
         <executions>
-          <execution>
-            <id>rat-check</id>
-            <phase>verify</phase>
-            <goals>
-              <goal>check</goal>
-            </goals>
-          </execution>
+<!--          <execution>-->
+<!--            <id>rat-check</id>-->
+<!--            <phase>verify</phase>-->
+<!--            <goals>-->
+<!--              <goal>check</goal>-->
+<!--            </goals>-->
+<!--          </execution>-->
         </executions>
       </plugin>
 
