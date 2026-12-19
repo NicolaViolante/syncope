@@ -1,0 +1,8 @@
+org.apache.syncope.core.spring.policy.DefaultPasswordRuleRandoopHelper.rule(boolean, org.apache.syncope.common.lib.policy.DefaultPasswordRuleConf)
+org.apache.syncope.core.spring.policy.DefaultPasswordRuleRandoopHelper.user(java.lang.String, java.lang.String)
+org.apache.syncope.core.spring.policy.DefaultPasswordRuleRandoopHelper.linkedAccount(java.lang.String, java.lang.String, org.apache.syncope.common.lib.types.CipherAlgorithm, java.lang.String)
+org.apache.syncope.core.spring.policy.DefaultPasswordRule.setConf(org.apache.syncope.common.lib.policy.PasswordRuleConf)
+org.apache.syncope.core.spring.policy.DefaultPasswordRule.enforce(java.lang.String, java.lang.String, java.util.Collection)
+org.apache.syncope.core.spring.policy.DefaultPasswordRule.enforce(java.lang.String, java.lang.String)
+org.apache.syncope.core.spring.policy.DefaultPasswordRule.enforce(org.apache.syncope.core.persistence.api.entity.user.User, java.lang.String)
+org.apache.syncope.core.spring.policy.DefaultPasswordRule.enforce(org.apache.syncope.core.persistence.api.entity.user.LinkedAccount)

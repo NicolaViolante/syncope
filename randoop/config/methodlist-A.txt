@@ -1,0 +1,6 @@
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.<init>()
+org.apache.syncope.core.provisioning.java.pushpull.AbstractRealmResultHandler.setProfile(org.apache.syncope.core.provisioning.api.pushpull.ProvisioningProfile)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.doHandle(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.common.lib.to.OrgUnit)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.update(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.core.persistence.api.entity.Realm, boolean)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.provision(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.common.lib.to.OrgUnit)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.deprovision(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.core.persistence.api.entity.Realm, boolean)

@@ -1,0 +1,7 @@
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandlerRandoopHelper.handler(int, org.apache.syncope.common.lib.types.ConflictResolutionAction, org.apache.syncope.common.lib.types.MatchingRule, org.apache.syncope.common.lib.types.UnmatchingRule, boolean, boolean, boolean, boolean, java.lang.String)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandlerRandoopHelper.realm(java.lang.String)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandlerRandoopHelper.delta(org.identityconnectors.framework.common.objects.SyncDeltaType, java.lang.String)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.doHandle(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.common.lib.to.OrgUnit)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.update(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.core.persistence.api.entity.Realm, boolean)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.provision(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.common.lib.to.OrgUnit)
+org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler.deprovision(org.identityconnectors.framework.common.objects.SyncDelta, org.apache.syncope.core.persistence.api.entity.Realm, boolean)
