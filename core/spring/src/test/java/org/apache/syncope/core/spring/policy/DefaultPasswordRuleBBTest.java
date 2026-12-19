@@ -74,12 +74,9 @@ class DefaultPasswordRuleBBTest {
         conf.setDigit(1);
         conf.setSpecial(1);
         conf.getSpecialChars().add('!');
-        conf.getSpecialChars().add('@');
-        conf.getIllegalChars().add('z');
         conf.getIllegalChars().add('0');
         conf.setRepeatSame(2);
         conf.setUsernameAllowed(false);
-        conf.getWordsNotPermitted().add("qwerty");
         conf.getWordsNotPermitted().add("admin");
         conf.getSchemasNotPermitted().add("surname");
         conf.setNotPermittedCaseSensitive(false);
@@ -227,6 +224,15 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
+        @DisplayName("BA13b minLength 1, password di 8 caratteri")
+        void ba13bMinLengthOne() {
+            conf.setMinLength(1);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, PASSWORD, new ArrayList<>()));
+        }
+
+        @Test
         @DisplayName("BA14 minLength 8, password di 7 caratteri")
         void ba14MinLengthNotReached() {
             rule.setConf(conf);
@@ -263,11 +269,29 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
+        @DisplayName("BA17b alphabetical 0, password con 2 caratteri alfabetici")
+        void ba17bAlphabeticalZero() {
+            conf.setAlphabetical(0);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, "Ab3!4567", new ArrayList<>()));
+        }
+
+        @Test
         @DisplayName("BA18 uppercase 1, password senza maiuscole")
         void ba18UppercaseMissing() {
             rule.setConf(conf);
 
             assertThrows(PasswordPolicyException.class, () -> rule.enforce(USERNAME, "ab3!c456", new ArrayList<>()));
+        }
+
+        @Test
+        @DisplayName("BA18b uppercase 0, password senza maiuscole")
+        void ba18bUppercaseZero() {
+            conf.setUppercase(0);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, "ab3!c456", new ArrayList<>()));
         }
 
         @Test
@@ -287,6 +311,15 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
+        @DisplayName("BA20b lowercase 0, password senza minuscole")
+        void ba20bLowercaseZero() {
+            conf.setLowercase(0);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, "AB3!C456", new ArrayList<>()));
+        }
+
+        @Test
         @DisplayName("BA21 digit 1, password con esattamente 1 cifra (confine)")
         void ba21DigitBoundary() {
             rule.setConf(conf);
@@ -303,11 +336,29 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
+        @DisplayName("BA22b digit 0, password senza cifre")
+        void ba22bDigitZero() {
+            conf.setDigit(0);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, "Ab!cdefg", new ArrayList<>()));
+        }
+
+        @Test
         @DisplayName("BA23 special 1, password senza caratteri speciali")
         void ba23SpecialMissing() {
             rule.setConf(conf);
 
             assertThrows(PasswordPolicyException.class, () -> rule.enforce(USERNAME, "Ab3dc456", new ArrayList<>()));
+        }
+
+        @Test
+        @DisplayName("BA23b special 0, password senza caratteri speciali")
+        void ba23bSpecialZero() {
+            conf.setSpecial(0);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, "Ab3dc456", new ArrayList<>()));
         }
 
         @Test
@@ -321,7 +372,7 @@ class DefaultPasswordRuleBBTest {
 
         @Test
         @Disabled("Discrepanza con la guida: un carattere speciale fuori da specialChars viene accettato")
-        @DisplayName("BA25 specialChars [!, @], password con ! (richiesto) e # (fuori dalla lista)")
+        @DisplayName("BA25 specialChars [!], password con ! (richiesto) e # (fuori dalla lista)")
         void ba25SpecialCharNotAllowed() {
             rule.setConf(conf);
 
@@ -338,7 +389,7 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
-        @DisplayName("BA27 illegalChars [z, 0], password con un carattere vietato (0)")
+        @DisplayName("BA27 illegalChars [0], password con un carattere vietato (0)")
         void ba27IllegalCharPresent() {
             rule.setConf(conf);
 
@@ -352,6 +403,16 @@ class DefaultPasswordRuleBBTest {
             rule.setConf(conf);
 
             assertDoesNotThrow(() -> rule.enforce(USERNAME, "Ab3!c455", new ArrayList<>()));
+        }
+
+        @Test
+        @Disabled("Discrepanza con la guida: con repeatSame 1 la configurazione viene rifiutata con un'eccezione")
+        @DisplayName("BA28b repeatSame 1, password senza caratteri ripetuti")
+        void ba28bRepeatSameOne() {
+            conf.setRepeatSame(1);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, PASSWORD, new ArrayList<>()));
         }
 
         @Test
@@ -389,7 +450,7 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
-        @DisplayName("BA33 wordsNotPermitted [qwerty, admin], password con la parola vietata admin come sottostringa")
+        @DisplayName("BA33 wordsNotPermitted [admin], password con la parola vietata admin come sottostringa")
         void ba33WordNotPermittedPresent() {
             rule.setConf(conf);
 

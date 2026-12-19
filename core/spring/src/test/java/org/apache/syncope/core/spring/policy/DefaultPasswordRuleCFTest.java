@@ -68,12 +68,9 @@ class DefaultPasswordRuleCFTest {
         conf.setDigit(1);
         conf.setSpecial(1);
         conf.getSpecialChars().add('!');
-        conf.getSpecialChars().add('@');
-        conf.getIllegalChars().add('z');
         conf.getIllegalChars().add('0');
         conf.setRepeatSame(2);
         conf.setUsernameAllowed(false);
-        conf.getWordsNotPermitted().add("qwerty");
         conf.getWordsNotPermitted().add("admin");
         conf.getSchemasNotPermitted().add("surname");
         conf.setNotPermittedCaseSensitive(false);
@@ -94,6 +91,21 @@ class DefaultPasswordRuleCFTest {
                 cipherAlgorithm != null && cipherAlgorithm.isInvertible());
         lenient().when(account.getPlainAttrs()).thenReturn(List.of());
         return account;
+    }
+
+    @Nested
+    @DisplayName("enforce(User, String): test white-box su righe e rami non coperti dai test BB")
+    class EnforceUser {
+
+        @Test
+        @DisplayName("CBC1 utente senza valore per lo schema vietato surname, password che contiene Verdi")
+        void cbc01UserWithoutSchemaValue() {
+            User user = mock(User.class);
+            lenient().when(user.getUsername()).thenReturn(USERNAME);
+            lenient().when(user.getPlainAttr("surname")).thenReturn(Optional.empty());
+
+            assertDoesNotThrow(() -> rule.enforce(user, "Ab3!Verdi"));
+        }
     }
 
     @Nested

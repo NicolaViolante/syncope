@@ -471,4 +471,28 @@ class DefaultRealmPullResultHandlerCFTest {
             verify(actions, never()).after(any(), any(), any(), any());
         }
     }
+
+    @Test
+    @DisplayName("CAD4 la propagazione verso la risorsa esterna lancia un'eccezione generica")
+    void cad04GenericFailure() throws Exception {
+        lenient().when(taskExecutor.execute(any(), anyBoolean(), any())).
+                thenThrow(new IllegalStateException("risorsa non disponibile"));
+
+        Object exit = runDeprovision(false);
+
+        assertEquals(OpEvent.Outcome.FAILURE, exit);
+
+        verify(actions, times(1)).beforeDeprovision(any(), any(), any());
+        verify(actions, times(1)).onError(any(), any(), any());
+
+        verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+        verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+        verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+        verify(actions, never()).beforeUnassign(any(), any(), any());
+        verify(actions, never()).beforeLink(any(), any(), any());
+        verify(actions, never()).beforeUnlink(any(), any(), any());
+        verify(actions, never()).beforeDelete(any(), any(), any());
+
+        verify(actions, never()).after(any(), any(), any(), any());
+    }
 }
