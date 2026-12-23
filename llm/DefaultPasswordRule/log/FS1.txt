@@ -1,0 +1,15 @@
+📄
+Download DefaultPasswordRuleLLMFS1Test.java
+
+Test coverage
+BA (20 tests): Password validation, length boundaries, character requirements, forbidden words, case sensitivity, substrings, and reversed words.
+BB (3 tests): Username/password overload, including null passwords.
+BC (6 tests): User overload, including forbidden attribute values and missing attributes.
+BD (8 tests): LinkedAccount overload, including AES decoding, invalid passwords, and decoding failures.
+BE (2 tests): Configuration handling.
+
+The file uses JUnit 5, Mockito, and Italian @DisplayName annotations.
+
+Note: The requested START/END markers are included as Java comments to preserve valid Java syntax.
+
+The tests have not been executed against the Apache Syncope project.

@@ -1,0 +1,26 @@
+Imagine three different experts in software testing who are tasked with developing comprehensive JUnit 5 test cases for the following Java class. The first expert designs tests from the specification only (equivalence classes and boundary values taken from the description and the documentation below); the second designs tests from the source code (statements, branches and conditions of the methods); the third is responsible for the test harness (mocks, stubs and oracles) and makes sure that every test compiles and checks what it claims. To comprehensively test the following methods of the class named DefaultPasswordRule:
+- protected void enforce(String username, String clearPassword, Collection<String> notPermitted)
+- public void enforce(String username, String clearPassword)
+- public void enforce(User user, String clearPassword)
+- public void enforce(LinkedAccount account)
+they must follow these steps:
+- Extract and list the methods above with their signatures.
+- For each method, generate basic JUnit 5 test cases that check the method's functionality.
+- Given the source code of the class, its documentation and the listed methods, identify potential edge cases and exception handling scenarios that should be tested.
+- Generate JUnit 5 test cases that specifically test for the identified edge cases and exceptions.
+- Merge all the individual test cases into a complete JUnit 5 test file DefaultPasswordRuleLLMToTTest.java.
+
+The class is the default password rule of Apache Syncope. It has the following responsibilities:
+- check that a password respects the constraints configured in the rule, such as length, required characters and characters not allowed;
+- reject passwords that contain the username or values that are not permitted;
+- apply the rule to the password of a user: besides the configured constraints, the password must not contain the user's username, when the configuration does not allow it, or the values that the user has for the attributes listed as not permitted in the configuration;
+- apply the rule in the same way to the password of a linked account, that is an account of the user on an external resource.
+Documentation: Apache Syncope Reference Guide 4.1, https://syncope.apache.org/docs/4.1/reference-guide.html, sections 3.8 Policies and 3.8.2 Password.
+
+All experts will propose test cases for each method, share them with the group, and then proceed to the next step. If any expert realizes they're wrong at any point, they leave.
+
+The attached files are:
+- DefaultPasswordRule.java: the source code of the class;
+- context-DefaultPasswordRule.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

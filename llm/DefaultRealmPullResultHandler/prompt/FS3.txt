@@ -1,0 +1,121 @@
+As a professional software tester who writes Java test methods, consider the following examples, taken from the black-box test suite of the class (the @DisplayName is in Italian):
+
+@Test
+@DisplayName("AA1 base: delta valido CREATE_OR_UPDATE, OrgUnit valida, realm presente, regola matching UPDATE")
+void aa01Base() throws Exception {
+    stubRealmUpdateSupport();
+
+    OpEvent.Outcome outcome = handler.doHandle(delta, orgUnit);
+
+    verify(actions, times(1)).beforeUpdate(any(), any(), any(), any());
+
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, times(1)).after(any(), any(), any(), any());
+
+    assertEquals(OpEvent.Outcome.SUCCESS, outcome);
+}
+
+@Test
+@DisplayName("AB1 base: delta CREATE_OR_UPDATE, realm non radice, inLink false, update consentito, no dry run")
+void ab01Base() throws Exception {
+    stubRealmUpdateSupport();
+
+    OpEvent.Outcome outcome = handler.update(delta, matchingRealm, false);
+
+    verify(actions, times(1)).beforeUpdate(any(), any(), any(), any());
+
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, times(1)).after(any(), any(), any(), any());
+
+    assertEquals(OpEvent.Outcome.SUCCESS, outcome);
+}
+
+@Test
+@DisplayName("AC1 base: delta CREATE_OR_UPDATE, OrgUnit valida, creazione consentita, no dry run")
+void ac01Base() throws Exception {
+    lenient().when(task.isPerformCreate()).thenReturn(true);
+    lenient().when(task.getDestinationRealm()).thenReturn(rootRealm);
+    lenient().when(rootRealm.getFullPath()).thenReturn("/");
+    RealmTO converted = new RealmTO();
+    converted.setName(REALM_NAME);
+    converted.setFullPath("/" + REALM_NAME);
+    lenient().when(connObjectUtils.getRealmTO(delta.getObject(), orgUnit)).thenReturn(converted);
+    Realm createdRealm = mock(Realm.class);
+    lenient().when(createdRealm.getKey()).thenReturn("r2");
+    lenient().when(createdRealm.getName()).thenReturn(REALM_NAME);
+    lenient().when(createdRealm.getFullPath()).thenReturn("/" + REALM_NAME);
+    lenient().when(createdRealm.getParent()).thenReturn(rootRealm);
+    lenient().when(binder.create(any(), eq(converted))).thenReturn(createdRealm);
+    lenient().when(realmDAO.save(createdRealm)).thenReturn(createdRealm);
+    RealmTO createdRealmTO = new RealmTO();
+    createdRealmTO.setKey("r2");
+    createdRealmTO.setName(REALM_NAME);
+    createdRealmTO.setFullPath("/" + REALM_NAME);
+    lenient().when(binder.getRealmTO(eq(createdRealm), anyBoolean())).thenReturn(createdRealmTO);
+
+    OpEvent.Outcome outcome = handler.provision(delta, orgUnit);
+
+    verify(actions, times(1)).beforeProvision(any(), any(), nullable(RealmTO.class));
+
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, times(1)).after(any(), any(), any(), any());
+
+    assertEquals(OpEvent.Outcome.SUCCESS, outcome);
+}
+
+@Test
+@DisplayName("AD1 base: delta CREATE_OR_UPDATE, realm non radice, unlink false, risorsa del task, no dry run")
+void ad01Base() throws Exception {
+    stubDeprovisionBase();
+
+    OpEvent.Outcome outcome = handler.deprovision(delta, matchingRealm, false);
+
+    verify(actions, times(1)).beforeDeprovision(any(), any(), any());
+
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, times(1)).after(any(), any(), any(), any());
+
+    assertEquals(OpEvent.Outcome.SUCCESS, outcome);
+}
+
+The examples use parts of their test class that are not shown here, write your own. The examples are the base case of each method: derive the other tests from them by changing one input at a time.
+
+Now, generate a complete JUnit 5 test file (DefaultRealmPullResultHandlerLLMFS3Test.java) to comprehensively test the following methods of the class named DefaultRealmPullResultHandler:
+- protected OpEvent.Outcome doHandle(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome update(SyncDelta delta, Realm realm, boolean inLink)
+- protected OpEvent.Outcome provision(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome deprovision(SyncDelta delta, Realm realm, boolean unlink)
+
+The attached files are:
+- DefaultRealmPullResultHandler.java: the source code of the class;
+- context-DefaultRealmPullResultHandler.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

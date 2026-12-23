@@ -1,0 +1,16 @@
+Created DefaultRealmPullResultHandlerLLMFS1Test.java based on the supplied source code and examples.
+
+The file contains 26 JUnit 5 tests covering:
+
+doHandle(): matching rules, dispatching, and conflict resolution.
+update(): successful updates, dry runs, disabled operations, and failures.
+provision(): realm creation, callbacks, dry runs, and failures.
+deprovision(): unlinking, unassigning, propagation, and failures.
+
+The tests use Mockito and Italian @DisplayName annotations.
+
+Download DefaultRealmPullResultHandlerLLMFS1Test.java
+
+The file includes the requested start and end markers as Java comments to preserve valid Java syntax.
+
+Note: The tests have not been compiled or executed against the Apache Syncope project.

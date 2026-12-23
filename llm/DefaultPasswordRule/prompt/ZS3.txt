@@ -1,0 +1,18 @@
+As a professional software tester who writes Java test methods, generate a complete JUnit 5 test file (DefaultPasswordRuleLLMZS3Test.java) to comprehensively test the following methods of the class named DefaultPasswordRule:
+- protected void enforce(String username, String clearPassword, Collection<String> notPermitted)
+- public void enforce(String username, String clearPassword)
+- public void enforce(User user, String clearPassword)
+- public void enforce(LinkedAccount account)
+
+The class is the default password rule of Apache Syncope. It has the following responsibilities:
+- check that a password respects the constraints configured in the rule, such as length, required characters and characters not allowed;
+- reject passwords that contain the username or values that are not permitted;
+- apply the rule to the password of a user: besides the configured constraints, the password must not contain the user's username, when the configuration does not allow it, or the values that the user has for the attributes listed as not permitted in the configuration;
+- apply the rule in the same way to the password of a linked account, that is an account of the user on an external resource.
+Documentation: Apache Syncope Reference Guide 4.1, https://syncope.apache.org/docs/4.1/reference-guide.html, sections 3.8 Policies and 3.8.2 Password.
+
+The attached files are:
+- DefaultPasswordRule.java: the source code of the class;
+- context-DefaultPasswordRule.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

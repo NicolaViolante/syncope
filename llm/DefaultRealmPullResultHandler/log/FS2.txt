@@ -1,0 +1,14 @@
+Created DefaultRealmPullResultHandlerLLMFS2Test.java with 39 JUnit 5 tests covering:
+
+doHandle(): 11 tests
+update(): 9 tests
+provision(): 10 tests
+deprovision(): 9 tests
+
+Includes valid inputs, invalid inputs, boundary conditions, dry runs, exception handling, Mockito verifications, and Italian @DisplayName annotations.
+
+Download DefaultRealmPullResultHandlerLLMFS2Test.java
+
+The file begins and ends with your exact requested markers.
+
+Note: The markers must be removed or converted into Java comments before compilation. The tests have not been executed against the Apache Syncope project.

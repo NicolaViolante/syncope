@@ -1,0 +1,49 @@
+As a professional software tester who writes Java test methods, consider the following examples, taken from the black-box test suite of the class (the @DisplayName is in Italian):
+
+@Test
+@DisplayName("BA1 base: username valido, password di 8 caratteri, notPermitted vuota, configurazione base")
+void ba01Base() {
+    rule.setConf(conf);
+
+    assertDoesNotThrow(() -> rule.enforce(USERNAME, PASSWORD, new ArrayList<>()));
+}
+
+@Test
+@DisplayName("BB1 base: username valido, password valida di 8 caratteri, configurazione base")
+void bb01Base() {
+    rule.setConf(conf);
+
+    assertDoesNotThrow(() -> rule.enforce(USERNAME, PASSWORD));
+}
+
+@Test
+@DisplayName("BC1 base: utente verdi (gverdi, surname Verdi), password valida, schemasNotPermitted [surname]")
+void bc01Base() {
+    User user = verdi(USERNAME);
+    rule.setConf(conf);
+
+    assertDoesNotThrow(() -> rule.enforce(user, PASSWORD));
+}
+
+@Test
+@DisplayName("BD1 base: account con username giuseppe.verdi e password AES che in chiaro rispetta la regola")
+void bd01Base() {
+    LinkedAccount account = linkedAccount(ACCOUNT_USERNAME, "aes:Ab3!c456", CipherAlgorithm.AES);
+    rule.setConf(conf);
+
+    assertDoesNotThrow(() -> rule.enforce(account));
+}
+
+The examples use parts of their test class that are not shown here, write your own. The examples are the base case of each method: derive the other tests from them by changing one input at a time.
+
+Now, generate a complete JUnit 5 test file (DefaultPasswordRuleLLMFS3Test.java) to comprehensively test the following methods of the class named DefaultPasswordRule:
+- protected void enforce(String username, String clearPassword, Collection<String> notPermitted)
+- public void enforce(String username, String clearPassword)
+- public void enforce(User user, String clearPassword)
+- public void enforce(LinkedAccount account)
+
+The attached files are:
+- DefaultPasswordRule.java: the source code of the class;
+- context-DefaultPasswordRule.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

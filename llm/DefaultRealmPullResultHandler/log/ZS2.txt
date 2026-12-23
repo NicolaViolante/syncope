@@ -1,0 +1,19 @@
+Created DefaultRealmPullResultHandlerLLMZS2Test.java with 17 JUnit 5 test scenarios covering:
+
+doHandle(): Matching and unmatching rules, operation dispatch, and conflict resolution.
+update(): Update permissions and dry-run behavior.
+provision(): Creation permissions and dry-run behavior.
+deprovision(): Deletion permissions and dry-run behavior.
+
+The tests use JUnit 5 and Mockito and are based on the supplied declarations, supporting types, and Apache Syncope 4.1 Reference Guide.
+
+Download
+
+📄
+DefaultRealmPullResultHandlerLLMZS2Test.java
+
+Important notes:
+
+The file begins with ###Test START## and ends with ###Test END##, as requested.
+Remove these delimiter lines before Java compilation.
+Because the production method implementations were unavailable, the tests have not been compiled or executed against the actual class. Some assertions or mock configurations may require adjustment once the implementation is available.

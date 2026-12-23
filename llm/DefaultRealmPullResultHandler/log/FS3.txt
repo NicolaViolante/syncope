@@ -1,0 +1,16 @@
+The supplied implementation has an important routing issue: doHandle() returns immediately when no realm matches, so its ASSIGN and PROVISION branches are unreachable through that method. I’ll test the observed behavior and cover provision() directly rather than write tests that assume the unreachable branches execute.
+
+
+Ho ragionato per 1min 44s
+Created DefaultRealmPullResultHandlerLLMFS3Test.java with 28 JUnit 5 tests covering the four requested methods.
+
+**Download DefaultRealmPullResultHandlerLLMFS3Test.java**.java
+
+The file includes:
+
+Italian @DisplayName annotations.
+Mockito mocks and shared test fixtures.
+Base cases and one-input-at-a-time variations.
+Success, failure, dry-run, and callback scenarios.
+The requested start and end markers.
+Note: The markers are included exactly as requested. They must be removed or commented out before Java compilation. The tests have not been compiled against the complete Apache Syncope project.

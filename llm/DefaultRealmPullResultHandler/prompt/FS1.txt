@@ -1,0 +1,63 @@
+As a professional software tester who writes Java test methods, consider the following examples, taken from the black-box test suite of the class (the @DisplayName is in Italian):
+
+@Test
+@DisplayName("AA13 regola matching DEPROVISION, realm corrispondente presente")
+void aa13MatchingRuleDeprovision() throws Exception {
+    lenient().when(task.getMatchingRule()).thenReturn(MatchingRule.DEPROVISION);
+    lenient().when(task.isPerformDelete()).thenReturn(true);
+    lenient().when(matchingRealm.getKey()).thenReturn(REALM_KEY);
+    stubRealmUpdateSupport();
+
+    OpEvent.Outcome outcome = handler.doHandle(delta, orgUnit);
+
+    verify(actions, times(1)).beforeDeprovision(any(), any(), any());
+
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, times(1)).after(any(), any(), any(), any());
+
+    assertEquals(OpEvent.Outcome.SUCCESS, outcome);
+}
+
+@Test
+@DisplayName("AD4 unlink true: UNASSIGN, de-provisioning con scollegamento")
+void ad04UnlinkTrue() throws Exception {
+    stubDeprovisionBase();
+
+    OpEvent.Outcome outcome = handler.deprovision(delta, matchingRealm, true);
+
+    verify(actions, times(1)).beforeUnassign(any(), any(), any());
+
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, times(1)).after(any(), any(), any(), any());
+
+    assertEquals(OpEvent.Outcome.SUCCESS, outcome);
+}
+
+The examples use parts of their test class that are not shown here, write your own. Use the examples as a guide for the structure and style of the tests.
+
+Now, generate a complete JUnit 5 test file (DefaultRealmPullResultHandlerLLMFS1Test.java) to comprehensively test the following methods of the class named DefaultRealmPullResultHandler:
+- protected OpEvent.Outcome doHandle(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome update(SyncDelta delta, Realm realm, boolean inLink)
+- protected OpEvent.Outcome provision(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome deprovision(SyncDelta delta, Realm realm, boolean unlink)
+
+The attached files are:
+- DefaultRealmPullResultHandler.java: the source code of the class;
+- context-DefaultRealmPullResultHandler.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

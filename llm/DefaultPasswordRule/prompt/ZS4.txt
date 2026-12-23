@@ -1,0 +1,11 @@
+As a junior Java developer who writes unit tests, generate a complete JUnit 5 test file (DefaultPasswordRuleLLMZS4Test.java) to comprehensively test the following methods of the class named DefaultPasswordRule:
+- protected void enforce(String username, String clearPassword, Collection<String> notPermitted)
+- public void enforce(String username, String clearPassword)
+- public void enforce(User user, String clearPassword)
+- public void enforce(LinkedAccount account)
+
+The attached files are:
+- DefaultPasswordRule.java: the source code of the class;
+- context-DefaultPasswordRule.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

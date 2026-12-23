@@ -1,0 +1,105 @@
+As a professional software tester who writes Java test methods, consider the following examples, taken from the black-box test suite of the class (the @DisplayName is in Italian):
+
+Example 1 (valid):
+@Test
+@DisplayName("AB8 inLink true")
+void ab08InLinkTrue() throws Exception {
+    stubRealmUpdateSupport();
+
+    Object exit = runUpdate(delta, matchingRealm, true);
+
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, times(1)).after(any(), any(), any(), any());
+
+    assertEquals(OpEvent.Outcome.SUCCESS, exit);
+}
+
+Example 2 (valid):
+@Test
+@DisplayName("AC5 dry run attivo")
+void ac05DryRun() throws Exception {
+    profile = new ProvisioningProfile<>(connector, TaskType.PULL, task,
+            ConflictResolutionAction.FIRSTMATCH, List.of(actions), "admin", true);
+    handler.setProfile(profile);
+    lenient().when(task.isPerformCreate()).thenReturn(true);
+    stubRealmCreationSupport();
+
+    Object exit = runProvision(delta, orgUnit);
+
+    assertEquals(OpEvent.Outcome.SUCCESS, exit);
+
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, never()).after(any(), any(), any(), any());
+}
+
+Example 3 (invalid):
+@Test
+@DisplayName("AA7 OrgUnit null")
+void aa07OrgUnitNull() throws Exception {
+    lenient().when(inboundMatcher.match(eq(delta), isNull())).thenThrow(new NullPointerException());
+
+    Object exit = runDoHandle(delta, null);
+
+    assertInstanceOf(NullPointerException.class, exit, "uscita: " + exit);
+
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, never()).after(any(), any(), any(), any());
+}
+
+Example 4 (invalid):
+@Test
+@DisplayName("AD2 Realm null")
+void ad02RealmNull() throws Exception {
+    lenient().when(task.isPerformDelete()).thenReturn(true);
+
+    Object exit = runDeprovision(delta, null, false);
+
+    assertInstanceOf(NullPointerException.class, exit, "uscita: " + exit);
+
+    verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+    verify(actions, never()).beforeUpdate(any(), any(), any(), any());
+    verify(actions, never()).beforeDeprovision(any(), any(), any());
+    verify(actions, never()).beforeUnassign(any(), any(), any());
+    verify(actions, never()).beforeLink(any(), any(), any());
+    verify(actions, never()).beforeUnlink(any(), any(), any());
+    verify(actions, never()).beforeDelete(any(), any(), any());
+
+    verify(actions, never()).after(any(), any(), any(), any());
+}
+
+The examples use parts of their test class that are not shown here, write your own. The examples show valid and invalid inputs: write both kinds of tests, including boundary values, for every method.
+
+Now, generate a complete JUnit 5 test file (DefaultRealmPullResultHandlerLLMFS2Test.java) to comprehensively test the following methods of the class named DefaultRealmPullResultHandler:
+- protected OpEvent.Outcome doHandle(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome update(SyncDelta delta, Realm realm, boolean inLink)
+- protected OpEvent.Outcome provision(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome deprovision(SyncDelta delta, Realm realm, boolean unlink)
+
+The attached files are:
+- DefaultRealmPullResultHandler.java: the source code of the class;
+- context-DefaultRealmPullResultHandler.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

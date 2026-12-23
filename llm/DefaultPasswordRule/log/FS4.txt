@@ -1,0 +1,18 @@
+Created DefaultPasswordRuleLLMFS4Test.java with 31 JUnit 5 tests covering all four requested enforce() methods.
+
+Download
+
+📄
+DefaultPasswordRuleLLMFS4Test.java
+
+Test coverage
+12 tests: Protected enforce() method, including forbidden words, case sensitivity, substrings, reverse matching, and validation failures.
+3 tests: Username/password overload.
+6 tests: User overload, including missing, empty, and multiple attribute values.
+10 tests: LinkedAccount overload, including decryption failures, null passwords, and attribute validation.
+
+The tests use JUnit 5, Mockito, and Italian @DisplayName annotations.
+
+Note: The requested START and END markers are included as Java comments to preserve valid Java syntax.
+
+The file has been generated but not executed against the Apache Syncope project.

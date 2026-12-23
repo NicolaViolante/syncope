@@ -1,0 +1,18 @@
+Ho ragionato per 28s
+The source has an important routing edge case: doHandle() returns immediately when no realms match, so its unmatching ASSIGN and PROVISION branches are unreachable. I’ll include a regression test for that behavior alongside the normal success, dry-run, callback, and failure paths.
+
+
+Ho ragionato per 2min 15s
+Created DefaultRealmPullResultHandlerLLMZS1Test.java with 24 JUnit 5 test methods covering:
+
+doHandle()
+update()
+provision()
+deprovision()
+The tests cover successful operations, dry runs, disabled operations, callbacks, error handling, provisioning reports, and routing behavior.
+
+Download DefaultRealmPullResultHandlerLLMZS1Test.java
+
+The file includes the requested ###Test START## and ###Test END## markers as Java comments to preserve valid Java syntax.
+
+Note: The tests have not been compiled or executed against the complete Apache Syncope project dependencies.

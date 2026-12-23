@@ -1,0 +1,25 @@
+The supplied implementation has two distinct paths worth testing: Passay constraint validation, and the extraction of forbidden attribute values from users and linked accounts. I’ll cover both, including null-password short-circuits and linked-account decryption failures.
+
+Created DefaultPasswordRuleLLMZS3Test.java with 41 JUnit 5 tests covering all four enforce() methods.
+
+Download
+
+📄
+DefaultPasswordRuleLLMZS3Test.java
+
+Test coverage
+Password length and character constraints
+Username restrictions
+Forbidden words and attribute values
+Case sensitivity, substrings, and reversed words
+User attribute validation
+Linked-account password decryption
+Null passwords and missing attributes
+Decryption failures and exception handling
+Boundary conditions
+
+The tests use JUnit 5 and Mockito, based on your supplied source files.
+
+The file includes the requested start and end markers as Java comments to preserve compilability.
+
+Note: The tests have not been executed against the Apache Syncope project.

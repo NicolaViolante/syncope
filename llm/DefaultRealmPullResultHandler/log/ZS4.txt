@@ -1,0 +1,18 @@
+I found an important behavior in doHandle: it returns SUCCESS immediately when no realms match, so the unmatching ASSIGN and PROVISION branches are unreachable through that method. I’ll include a regression test for this and test provision directly.
+
+
+Ho ragionato per 1s
+Created the JUnit 5 test file using Mockito, with 28 test cases covering:
+
+doHandle()
+update()
+provision()
+deprovision()
+Tests include success paths, failures, dry runs, exception handling, callbacks, conflict resolution, and propagation behavior.
+
+Download
+📄DefaultRealmPullResultHandlerLLMZS4Test.java
+
+The requested start and end markers are included as Java comments to preserve valid Java syntax.
+
+Note: The tests have not been compiled or executed against the Apache Syncope project.

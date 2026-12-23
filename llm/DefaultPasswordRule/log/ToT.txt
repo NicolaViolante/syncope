@@ -1,0 +1,24 @@
+Created DefaultPasswordRuleLLMToTTest.java, containing 34 JUnit 5 test methods covering all four requested overloads.
+
+Download
+
+📄
+DefaultPasswordRuleLLMToTTest.java
+
+Test coverage
+
+The test suite includes:
+
+Specification-based tests: Password length boundaries, character requirements, prohibited values, username restrictions, and case sensitivity.
+Source-code-based tests: Conditional branches, null values, missing attributes, multivalued attributes, and early returns.
+Test-harness validation: Mockito mocks, exception assertions, encryption/decryption scenarios, and configuration validation.
+File format
+
+The file includes the requested markers as Java comments:
+
+// ###Test START##
+// ###Test END##
+
+This preserves valid Java syntax.
+
+Note: The tests are designed for the supplied Apache Syncope source and dependencies. They have not been executed against a complete Syncope build, so compilation and runtime success remain unverified.

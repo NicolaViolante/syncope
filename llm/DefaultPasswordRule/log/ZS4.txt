@@ -1,0 +1,30 @@
+I’ll create a compilable JUnit 5 test class using the supplied implementation, with Mockito for User, LinkedAccount, and password decoding. I’ll keep the required start and end markers as Java comments so they don’t break compilation.
+
+
+Ho ragionato per 35s
+Created DefaultPasswordRuleLLMZS4Test.java based on your attached source files.
+Text type
++1
+
+Download
+📄DefaultPasswordRuleLLMZS4Test.java
+
+Test coverage
+The file contains 33 JUnit 5 tests covering all four requested enforce() methods.
+
+Tests include:
+
+Valid and invalid passwords
+Minimum and maximum password lengths
+Character requirements
+Forbidden words and substrings
+Case sensitivity
+Username restrictions
+User attribute validation
+Linked account password decoding
+Null values and exception handling
+Technologies: JUnit 5, Mockito, Passay.
+
+The required ###Test START## and ###Test END## markers are included as Java comments to preserve valid Java syntax.
+
+Note: The tests have not been executed against the Apache Syncope project.

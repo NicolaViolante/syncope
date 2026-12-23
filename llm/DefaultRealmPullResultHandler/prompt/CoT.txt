@@ -1,0 +1,27 @@
+As a professional software tester who writes Java test methods, generate a complete JUnit 5 test file (DefaultRealmPullResultHandlerLLMCoTTest.java) to comprehensively test the following methods of the class named DefaultRealmPullResultHandler:
+- protected OpEvent.Outcome doHandle(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome update(SyncDelta delta, Realm realm, boolean inLink)
+- protected OpEvent.Outcome provision(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome deprovision(SyncDelta delta, Realm realm, boolean unlink)
+
+The class handles the pull of realms from an external resource into Apache Syncope. It has the following responsibilities:
+- process the changes read from an external resource, matching each external object with an internal realm;
+- create, update or de-provision realms according to the matching and unmatching rules of the pull task;
+- respect the settings of the task, such as the operations allowed and the dry run mode;
+- notify the configured actions around each operation.
+Documentation: Apache Syncope Reference Guide 4.1, https://syncope.apache.org/docs/4.1/reference-guide.html, sections 3.3.4 Mapping, 3.4 Realms, 3.7.3 Pull and 3.12.2 Pull.
+
+Follow these steps in order, and write the result of each step before moving to the next one:
+1. For each method, list its input variables: the parameters, the fields of the parameters that the documentation says the method uses, and the state of the class and of its collaborators that the documentation says affects the result.
+2. For each input variable, split its values into equivalence classes, valid and invalid, using the documented behaviour (the description above and the linked documentation). Consider also the meaning of each value, not only its type.
+3. For each equivalence class, highlight its boundary values.
+4. Choose a base case in which every variable takes a valid value. Derive the other test cases from the base case by changing one variable at a time.
+5. For each test case, write the expected result before writing its code. Take it from the documentation, not from the source code.
+6. Write the test code.
+7. Check that the file compiles against the attached files.
+
+The attached files are:
+- DefaultRealmPullResultHandler.java: the source code of the class;
+- context-DefaultRealmPullResultHandler.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

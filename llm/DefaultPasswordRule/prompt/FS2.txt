@@ -1,0 +1,55 @@
+As a professional software tester who writes Java test methods, consider the following examples, taken from the black-box test suite of the class (the @DisplayName is in Italian):
+
+Example 1 (valid, boundary):
+@Test
+@DisplayName("BA11 maxLength 16, password di esattamente 16 caratteri (confine)")
+void ba11MaxLengthBoundary() {
+    rule.setConf(conf);
+
+    assertDoesNotThrow(() -> rule.enforce(USERNAME, "Ab3!c456Ab3!c456", new ArrayList<>()));
+}
+
+Example 2 (valid):
+@Test
+@DisplayName("BC7 schemasNotPermitted vuota, password con il cognome (Ab3!Verdi)")
+void bc07SchemasNotPermittedEmpty() {
+    User user = verdi(USERNAME);
+    conf.getSchemasNotPermitted().clear();
+    rule.setConf(conf);
+
+    assertDoesNotThrow(() -> rule.enforce(user, "Ab3!Verdi"));
+}
+
+Example 3 (invalid, boundary):
+@Test
+@DisplayName("BA12 maxLength 16, password di 17 caratteri")
+void ba12MaxLengthExceeded() {
+    rule.setConf(conf);
+
+    assertThrows(PasswordPolicyException.class,
+            () -> rule.enforce(USERNAME, "Ab3!c456Ab3!c456x", new ArrayList<>()));
+}
+
+Example 4 (invalid):
+@Test
+@DisplayName("BC8 schemasNotPermitted [surname], password con il valore di surname (Ab3!Verdi)")
+void bc08SchemaValueInPassword() {
+    User user = verdi(USERNAME);
+    rule.setConf(conf);
+
+    assertThrows(PasswordPolicyException.class, () -> rule.enforce(user, "Ab3!Verdi"));
+}
+
+The examples use parts of their test class that are not shown here, write your own. The examples show valid and invalid inputs, some of them at a boundary: write both kinds of tests, including boundary values, for every method.
+
+Now, generate a complete JUnit 5 test file (DefaultPasswordRuleLLMFS2Test.java) to comprehensively test the following methods of the class named DefaultPasswordRule:
+- protected void enforce(String username, String clearPassword, Collection<String> notPermitted)
+- public void enforce(String username, String clearPassword)
+- public void enforce(User user, String clearPassword)
+- public void enforce(LinkedAccount account)
+
+The attached files are:
+- DefaultPasswordRule.java: the source code of the class;
+- context-DefaultPasswordRule.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

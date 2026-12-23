@@ -1,0 +1,28 @@
+Created DefaultPasswordRuleLLMFS2Test.java with 70 JUnit 5 tests covering all four enforce() methods.
+
+Download
+
+📄
+DefaultPasswordRuleLLMFS2Test.java
+
+Test coverage
+36 tests: Protected enforce() method
+7 tests: Public enforce(String, String)
+12 tests: Public enforce(User, String)
+15 tests: Public enforce(LinkedAccount)
+
+Includes:
+
+Valid and invalid inputs
+Boundary-value testing
+Password complexity requirements
+Forbidden words and user attributes
+Case sensitivity and reversed words
+Null values and empty collections
+Password decryption and error handling
+
+All tests use Italian @DisplayName annotations.
+
+Note: The file begins with ###Test START## and ends with ###Test END##, as requested. Remove these two marker lines before compiling it as Java.
+
+The tests have not been executed against the Apache Syncope project.

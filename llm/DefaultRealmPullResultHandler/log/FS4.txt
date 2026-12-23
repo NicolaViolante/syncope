@@ -1,0 +1,16 @@
+Ho ragionato per 1min 52s
+Created DefaultRealmPullResultHandlerLLMFS4Test.java with 25 JUnit 5 tests covering:
+
+doHandle(): matching rules, conflict resolution, preprocessing, and dispatch.
+update(): normal execution, dry runs, disabled updates, and exceptions.
+provision(): realm creation, parent paths, dry runs, and failures.
+deprovision(): unlinking, propagation, dry runs, and failures.
+The tests use Mockito and Italian @DisplayName annotations.
+
+Download DefaultRealmPullResultHandlerLLMFS4Test.java
+
+Notes:
+
+The requested start/end markers are included as Java comments to preserve valid Java syntax.
+The tests have not been executed against the Apache Syncope project.
+The suite also documents an early-return branch in doHandle() that makes the unmatching-rule dispatch unreachable.

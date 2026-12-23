@@ -1,0 +1,44 @@
+Created DefaultPasswordRuleLLMZS1Test.java based on your attached source file.
+
+Download
+
+**DefaultPasswordRuleLLMZS1Test.java**.java
+
+Test coverage
+
+The file contains 24 JUnit 5 tests covering all four requested methods:
+
+Protected enforce()
+
+Password validation
+Forbidden words
+Case sensitivity
+Substring matching
+Backward matching
+Duplicate forbidden words
+
+enforce(String, String)
+
+Null passwords
+Username handling
+Password delegation
+
+enforce(User, String)
+
+Schema attribute extraction
+Missing and empty attributes
+Null and empty passwords
+
+enforce(LinkedAccount)
+
+Password decoding
+Decoding failures
+Missing encrypted passwords
+Schema attribute handling
+Important notes
+Uses JUnit 5, Mockito, and Passay.
+Starts with ###Test START##.
+Ends with ###Test END##.
+Remove the two marker lines before compiling, since they are not valid Java syntax.
+
+Status: File generated. Tests have not been compiled or executed against the Apache Syncope project.

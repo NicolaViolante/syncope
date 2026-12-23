@@ -1,0 +1,24 @@
+Created DefaultPasswordRuleLLMZS2Test.java, containing JUnit 5 tests for all four enforce() overloads.
+
+Download
+
+**DefaultPasswordRuleLLMZS2Test.java**.java
+
+Test coverage
+Minimum and maximum password lengths
+Required alphabetical, uppercase, lowercase, numeric, and special characters
+Illegal and repeated characters
+Username restrictions
+Forbidden words, case sensitivity, substrings, and reversed words
+Explicitly prohibited values
+User attributes, including multivalued attributes
+Linked-account password validation
+Valid and invalid password scenarios
+
+The file uses JUnit 5 and Mockito.
+
+Note: The requested start and end markers are included as Java comments to preserve valid Java syntax.
+
+Tests were derived from the supplied declarations, context, and Apache Syncope Reference Guide 4.1.
+
+Execution status: Not executed against the actual implementation because its method bodies were not provided.

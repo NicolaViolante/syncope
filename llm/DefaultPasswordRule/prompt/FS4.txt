@@ -1,0 +1,35 @@
+As a professional software tester who writes Java test methods, consider the following examples, taken from the white-box test suite of the class (the @DisplayName is in Italian):
+
+@Test
+@DisplayName("CBC1 utente senza valore per lo schema vietato surname, password che contiene Verdi")
+void cbc01UserWithoutSchemaValue() {
+    User user = mock(User.class);
+    lenient().when(user.getUsername()).thenReturn(USERNAME);
+    lenient().when(user.getPlainAttr("surname")).thenReturn(Optional.empty());
+
+    assertDoesNotThrow(() -> rule.enforce(user, "Ab3!Verdi"));
+}
+
+@Test
+@DisplayName("CBD2 password dell'account AES che la decifratura non riesce a leggere")
+void cbd02UndecodablePassword() throws Exception {
+    lenient().when(encryptor.decode(eq("aes:corrotta"), any())).
+            thenThrow(new IllegalArgumentException("valore cifrato non valido"));
+    LinkedAccount account = linkedAccount("aes:corrotta", CipherAlgorithm.AES);
+
+    assertDoesNotThrow(() -> rule.enforce(account));
+}
+
+The examples use parts of their test class that are not shown here, write your own. The examples were written to reach branches that specification-based tests did not reach: write tests that reach the remaining branches of the methods.
+
+Now, generate a complete JUnit 5 test file (DefaultPasswordRuleLLMFS4Test.java) to comprehensively test the following methods of the class named DefaultPasswordRule:
+- protected void enforce(String username, String clearPassword, Collection<String> notPermitted)
+- public void enforce(String username, String clearPassword)
+- public void enforce(User user, String clearPassword)
+- public void enforce(LinkedAccount account)
+
+The attached files are:
+- DefaultPasswordRule.java: the source code of the class;
+- context-DefaultPasswordRule.txt: the source code of the types that the methods use.
+
+Your output file must start with ###Test START## and finish with ###Test END##.

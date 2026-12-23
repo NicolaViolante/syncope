@@ -1,0 +1,9 @@
+As a professional software tester who writes Java test methods, generate a complete JUnit 5 test file (DefaultRealmPullResultHandlerLLMZS1Test.java) to comprehensively test the following methods of the class named DefaultRealmPullResultHandler:
+- protected OpEvent.Outcome doHandle(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome update(SyncDelta delta, Realm realm, boolean inLink)
+- protected OpEvent.Outcome provision(SyncDelta delta, OrgUnit orgUnit)
+- protected OpEvent.Outcome deprovision(SyncDelta delta, Realm realm, boolean unlink)
+
+Your output file must start with ###Test START## and finish with ###Test END##.
+
+The source code of the class is in the attached file DefaultRealmPullResultHandler.java.
