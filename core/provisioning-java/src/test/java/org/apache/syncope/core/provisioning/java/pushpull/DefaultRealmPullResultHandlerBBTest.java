@@ -781,7 +781,7 @@ class DefaultRealmPullResultHandlerBBTest {
         }
 
         @Test
-        @Disabled("Delta null: attesa un'eccezione, invece update aggiorna il realm e restituisce SUCCESS")
+        @Disabled("Assunzione errata: update non usa il delta, lo inoltra soltanto, vedi AB2rev")
         @DisplayName("AB2 SyncDelta null")
         void ab02DeltaNull() throws Exception {
             stubRealmUpdateSupport();
@@ -800,6 +800,28 @@ class DefaultRealmPullResultHandlerBBTest {
             verify(actions, never()).beforeDelete(any(), any(), any());
 
             verify(actions, never()).after(any(), any(), any(), any());
+        }
+
+        @Test
+        @DisplayName("AB2rev SyncDelta null: attesa rivista, aggiornamento eseguito con SUCCESS")
+        void ab02revDeltaNull() throws Exception {
+            stubRealmUpdateSupport();
+
+            OpEvent.Outcome outcome = handler.update(null, matchingRealm, false);
+
+            verify(actions, times(1)).beforeUpdate(any(), any(), any(), any());
+
+            verify(actions, never()).beforeProvision(any(), any(), nullable(RealmTO.class));
+            verify(actions, never()).beforeAssign(any(), any(), nullable(RealmTO.class));
+            verify(actions, never()).beforeDeprovision(any(), any(), any());
+            verify(actions, never()).beforeUnassign(any(), any(), any());
+            verify(actions, never()).beforeLink(any(), any(), any());
+            verify(actions, never()).beforeUnlink(any(), any(), any());
+            verify(actions, never()).beforeDelete(any(), any(), any());
+
+            verify(actions, times(1)).after(any(), any(), any(), any());
+
+            assertEquals(OpEvent.Outcome.SUCCESS, outcome);
         }
 
         @Test

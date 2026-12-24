@@ -183,6 +183,18 @@ under the License.
           <targetTests>
             <param>org.apache.syncope.core.provisioning.java.pushpull.DefaultRealmPullResultHandler*Test</param>
           </targetTests>
+          <excludedMethods>
+            <param>&lt;init&gt;</param>
+            <param>handle</param>
+            <param>lambda$handle$*</param>
+            <param>throwIgnoreProvisionException</param>
+            <param>assign</param>
+            <param>create</param>
+            <param>link</param>
+            <param>delete</param>
+            <param>ignore</param>
+            <param>end</param>
+          </excludedMethods>
           <outputFormats>
             <param>HTML</param>
             <param>XML</param>

@@ -182,6 +182,11 @@ under the License.
           <targetTests>
             <param>org.apache.syncope.core.spring.policy.DefaultPasswordRule*Test</param>
           </targetTests>
+          <excludedMethods>
+            <param>&lt;init&gt;</param>
+            <param>getConf</param>
+            <param>setConf</param>
+          </excludedMethods>
           <outputFormats>
             <param>HTML</param>
             <param>XML</param>

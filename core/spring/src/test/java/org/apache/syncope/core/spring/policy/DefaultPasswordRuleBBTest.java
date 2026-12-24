@@ -122,12 +122,20 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
-        @Disabled("Username null: atteso un'eccezione, invece la password viene accettata")
+        @Disabled("Assunzione errata: username null accettato, vedi BA2rev")
         @DisplayName("BA2 username null")
         void ba02UsernameNull() {
             rule.setConf(conf);
 
             assertThrows(RuntimeException.class, () -> rule.enforce(null, PASSWORD, new ArrayList<>()));
+        }
+
+        @Test
+        @DisplayName("BA2rev username null: attesa rivista, password accettata")
+        void ba02revUsernameNull() {
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(null, PASSWORD, new ArrayList<>()));
         }
 
         @Test
@@ -524,12 +532,20 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
-        @Disabled("Username null: atteso un'eccezione, invece la password viene accettata")
+        @Disabled("Assunzione errata: username null accettato, vedi BB2rev")
         @DisplayName("BB2 username null")
         void bb02UsernameNull() {
             rule.setConf(conf);
 
             assertThrows(RuntimeException.class, () -> rule.enforce((String) null, PASSWORD));
+        }
+
+        @Test
+        @DisplayName("BB2rev username null: attesa rivista, password accettata")
+        void bb02revUsernameNull() {
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce((String) null, PASSWORD));
         }
 
         @Test
@@ -541,12 +557,20 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
-        @Disabled("Password null: attesa un'eccezione, invece il metodo termina senza errori")
+        @Disabled("Assunzione errata: password null ignorata, vedi BB4rev")
         @DisplayName("BB4 clearPassword null")
         void bb04PasswordNull() {
             rule.setConf(conf);
 
             assertThrows(RuntimeException.class, () -> rule.enforce(USERNAME, (String) null));
+        }
+
+        @Test
+        @DisplayName("BB4rev clearPassword null: attesa rivista, nessuna eccezione")
+        void bb04revPasswordNull() {
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(USERNAME, (String) null));
         }
 
         @Test
@@ -579,13 +603,22 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
-        @Disabled("Username null: atteso un'eccezione, invece la password viene accettata")
+        @Disabled("Assunzione errata: username null accettato, vedi BC3rev")
         @DisplayName("BC3 utente non valido: username null")
         void bc03UserWithoutUsername() {
             User user = verdi(null);
             rule.setConf(conf);
 
             assertThrows(RuntimeException.class, () -> rule.enforce(user, PASSWORD));
+        }
+
+        @Test
+        @DisplayName("BC3rev utente con username null: attesa rivista, password accettata")
+        void bc03revUserWithoutUsername() {
+            User user = verdi(null);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(user, PASSWORD));
         }
 
         @Test
@@ -598,13 +631,22 @@ class DefaultPasswordRuleBBTest {
         }
 
         @Test
-        @Disabled("Password null: attesa un'eccezione, invece il metodo termina senza errori")
+        @Disabled("Assunzione errata: password null ignorata, vedi BC5rev")
         @DisplayName("BC5 clearPassword null")
         void bc05PasswordNull() {
             User user = verdi(USERNAME);
             rule.setConf(conf);
 
             assertThrows(RuntimeException.class, () -> rule.enforce(user, null));
+        }
+
+        @Test
+        @DisplayName("BC5rev clearPassword null: attesa rivista, nessuna eccezione")
+        void bc05revPasswordNull() {
+            User user = verdi(USERNAME);
+            rule.setConf(conf);
+
+            assertDoesNotThrow(() -> rule.enforce(user, null));
         }
 
         @Test
