@@ -1,0 +1,23 @@
+You are an expert Java developer. I am attaching the class DefaultRealmPullResultHandler.java from Apache Syncope (package org.apache.syncope.core.provisioning.java.pushpull), on which SonarCloud reports the code smells listed at the end of this message. I would like you to refactor it so that these smells disappear, without altering what the class does: every method must keep behaving exactly as it does today. No tests are attached to this request, so base your work on the code of the class alone.
+
+Please limit yourself to the changes needed to remove the listed smells and leave everything else as it is. The method signatures and the public interface of the class must stay the same, including the constructors it currently provides (the implicit default constructor counts as well), because the refactored class has to take the place of the current one and the rest of Syncope must keep using it without noticing any difference.
+
+Send me back the whole refactored class in a single Java file, complete with package declaration and imports, not a diff or only the modified parts. Analyse the code carefully before answering: accuracy matters more than speed.
+
+Smells reported by SonarCloud (line, column):
+(575, 16) Extract this nested try block into a separate method. [java:S1141]
+(714, 16) Merge the previous cases into this one using comma-separated label. [java:S6208]
+(68, 4) Remove this field injection and use constructor injection instead. [java:S6813]
+(71, 4) Remove this field injection and use constructor injection instead. [java:S6813]
+(74, 4) Remove this field injection and use constructor injection instead. [java:S6813]
+(77, 4) Remove this field injection and use constructor injection instead. [java:S6813]
+(80, 4) Remove this field injection and use constructor injection instead. [java:S6813]
+(83, 4) Remove this field injection and use constructor injection instead. [java:S6813]
+(86, 4) Remove this field injection and use constructor injection instead. [java:S6813]
+(375, 30) Refactor this method to reduce its Cognitive Complexity from 24 to the 15 allowed. [java:S3776]
+(381, 20) Move the conditional expression inside this operation. [java:S9358]
+(453, 20) Move the conditional expression inside this operation. [java:S9358]
+(465, 30) Refactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed. [java:S3776]
+(471, 20) Move the conditional expression inside this operation. [java:S9358]
+(531, 20) Move the conditional expression inside this operation. [java:S9358]
+(672, 30) Refactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed. [java:S3776]

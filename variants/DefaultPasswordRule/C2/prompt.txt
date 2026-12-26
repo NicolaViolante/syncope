@@ -1,0 +1,8 @@
+You are an expert Java developer. I am attaching the class DefaultPasswordRule.java from Apache Syncope (package org.apache.syncope.core.spring.policy), on which SonarCloud reports the code smell listed at the end of this message. I would like you to refactor it so that this smell disappears, without altering what the class does: every method must keep behaving exactly as it does today. Together with the class I am attaching DefaultPasswordRuleBBTest.java, the black-box tests designed with category partition and boundary values: they pass on the current class and must keep passing, without modifications, on the refactored one.
+
+Please limit yourself to the changes needed to remove the listed smell and leave everything else as it is. The method signatures and the public interface of the class must stay the same, including the constructors it currently provides (the implicit default constructor counts as well), because the refactored class has to take the place of the current one and the rest of Syncope must keep using it without noticing any difference.
+
+Send me back the whole refactored class in a single Java file, complete with package declaration and imports, not a diff or only the modified parts. Analyse the code carefully before answering: accuracy matters more than speed.
+
+Smell reported by SonarCloud (line, column):
+(60, 4) Remove this field injection and use constructor injection instead. [java:S6813]
